@@ -1,0 +1,1 @@
+"""QuickNotes Live application package."""

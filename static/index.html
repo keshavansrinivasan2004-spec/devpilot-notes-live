@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickNotes Live — DevPilot Lab</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div>
+          <span class="badge">Live DevPilot Target App</span>
+          <h1>QuickNotes Live</h1>
+          <p class="subtitle">Real-time SQLite notes board — edit this repo with DevPilot and refresh to see changes live.</p>
+        </div>
+        <div class="stats" id="stats-bar">
+          <div class="stat"><span id="stat-total">0</span><small>Total</small></div>
+          <div class="stat"><span id="stat-pending">0</span><small>Pending</small></div>
+          <div class="stat"><span id="stat-done">0</span><small>Done</small></div>
+        </div>
+      </header>
+
+      <section class="card">
+        <form id="note-form" class="form-grid">
+          <input id="note-title" type="text" placeholder="Note title..." required maxlength="120" />
+          <select id="note-priority" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <input id="note-tags" type="text" placeholder="Tags (comma separated)" />
+          <textarea id="note-body" rows="2" placeholder="Optional details..."></textarea>
+          <button type="submit" class="btn-primary">Add Note</button>
+        </form>
+        <p id="form-error" class="error hidden" role="alert"></p>
+      </section>
+
+      <section class="toolbar">
+        <input id="search-input" type="search" placeholder="Search notes or tags..." />
+        <select id="filter-priority" aria-label="Filter by priority">
+          <option value="">All Priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </section>
+
+      <section id="notes-list" class="notes-list"></section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

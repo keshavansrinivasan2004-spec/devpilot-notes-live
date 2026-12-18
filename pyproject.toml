@@ -1,0 +1,13 @@
+[project]
+name = "devpilot-notes-live"
+version = "0.1.0"
+description = "Lightweight QuickNotes web app built for real-time DevPilot multi-agent editing and verification."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
