@@ -1,8 +1,22 @@
-"""Input validation helpers for QuickNotes Live."""
+"""Input validators for notes."""
 
 from __future__ import annotations
 
-VALID_PRIORITIES: tuple[str, ...] = ("low", "medium", "high")
+import re
+from datetime import datetime
+
+VALID_PRIORITIES = frozenset(["low", "medium", "high"])
+VALID_DATES = frozenset([
+    "%Y-%m-%d",
+])
+
+
+def validate_priority(priority: str) -> str:
+    """Normalize and validate note priority level."""
+    cleaned = (priority or "medium").strip().lower()
+    if cleaned not in VALID_PRIORITIES:
+        raise ValueError(f"Priority must be one of: {', '.join(VALID_PRIORITIES)}")
+    return cleaned
 
 
 def validate_title(title: str) -> str:
@@ -15,22 +29,27 @@ def validate_title(title: str) -> str:
     return cleaned
 
 
-def validate_priority(priority: str) -> str:
-    """Normalize and validate note priority level."""
-    cleaned = (priority or "medium").strip().lower()
-    if cleaned not in VALID_PRIORITIES:
-        raise ValueError(f"Priority must be one of: {', '.join(VALID_PRIORITIES)}")
-    return cleaned
+def validate_due_date(date_str: str) -> str:
+    """Validate and normalize due date in YYYY-MM-DD format."""
+    if not date_str.strip():
+        return ""
+    
+    try:
+        datetime.strptime(date_str, "%Y-%m-%d")
+        return date_str
+    except ValueError:
+        raise ValueError("Invalid date format")
 
 
-def validate_tags(tags: list[str] | str | None) -> list[str]:
-    """Normalize comma-separated or list tags into unique lowercase tokens."""
-    if tags is None:
+def validate_tags(tags) -> list:
+    """Deduplicate and normalize tags to lowercase."""
+    if not tags:
         return []
-    raw_items = tags.split(",") if isinstance(tags, str) else list(tags)
-    seen: list[str] = []
-    for item in raw_items:
-        tag = str(item).strip().lower()
-        if tag and len(tag) <= 24 and tag not in seen:
-            seen.append(tag)
-    return seen[:6]
+    
+    result = set()
+    for tag in tags:
+        if isinstance(tag, str):
+            cleaned = tag.strip().lower()
+            if cleaned:
+                result.add(cleaned)
+    return sorted(result)
